@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tenuta Flora Maria | Masseria con piscina nel Salento, vicino a Porto Cesareo</title>
+<meta name="description" content="Masseria a gestione familiare tra i vigneti di Leverano, a 5 minuti d'auto dalle spiagge di Porto Cesareo. Camere, appartamenti, piscina e colazione biologica.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a7fb4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Tenuta Flora Maria, masseria nel Salento">
+<meta property="og:description" content="Camere, piscina e vigneto a 5 minuti d'auto dalle spiagge di Porto Cesareo.">
+<meta property="og:url" content="https://gabriscript.github.io/tenuta-flora-maria-mockup/">
+<meta property="og:image" content="https://gabriscript.github.io/tenuta-flora-maria-mockup/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a7fb4'/%3E%3Cpath d='M8 27V16a8 8 0 0 1 16 0v11Z' fill='%23f3c62f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/vidaloka-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Vidaloka"; src: url("fonts/vidaloka-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lato"; src: url("fonts/lato-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("fonts/lato-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --calce: oklch(0.98 0.006 230);
+  --ombra: oklch(0.935 0.018 230);
+  --cielo: oklch(0.58 0.12 235);
+  --notte: oklch(0.27 0.055 245);
+  --notte-2: oklch(0.42 0.045 245);
+  --linea: oklch(0.8 0.025 235);
+  --arco: oklch(0.85 0.155 90);
+
+  --terra: oklch(0.38 0.045 45);
+  --macchia: oklch(0.38 0.06 118);
+  --mare: oklch(0.37 0.065 240);
+  --vino: oklch(0.4 0.135 30);
+  --velo: oklch(0.18 0.04 245);
+
+  --display: "Vidaloka", Georgia, serif;
+  --testo: "Lato", "Segoe UI", system-ui, sans-serif;
+
+  --s1: 1.0625rem;
+  --s2: 1.375rem;
+  --s3: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --s4: clamp(2.25rem, 1.5rem + 3.1vw, 4.25rem);
+  --s5: clamp(3.25rem, 1.8rem + 6.4vw, 7.5rem);
+
+  --bordo: clamp(1.25rem, 5vw, 4rem);
+  --aria: clamp(5rem, 11vw, 9rem);
+  --largo: 80rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: var(--calce); color: var(--notte); font: 400 var(--s1)/1.6 var(--testo); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h2 { font-size: var(--s4); }
+h3 { font-size: var(--s3); line-height: 1.12; }
+:focus-visible { outline: 3px solid var(--arco); outline-offset: 3px; }
+.chiaro :focus-visible { outline-color: var(--notte); }
+.dentro { max-width: calc(var(--largo) + 2 * var(--bordo)); margin-inline: auto; padding-inline: var(--bordo); }
+.salta { position: absolute; left: 1rem; top: -5rem; z-index: 20; background: var(--arco); padding: 0.75rem 1.25rem; }
+.salta:focus { top: 1rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem 1.75rem; border: 0; border-radius: 4px; background: var(--arco); color: var(--notte); font: 700 1.0625rem/1.2 var(--testo); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 200ms var(--ease); }
+.btn:active { transform: scale(0.98); }
+.btn.scuro { background: var(--notte); color: var(--calce); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } .btn:active { transform: scale(0.98); } }
+
+/* Testata */
+.testata { position: fixed; inset: 0 0 auto; z-index: 10; color: var(--calce); }
+.testata::before { content: ""; position: absolute; inset: 0; background: var(--notte); opacity: 0; transition: opacity 250ms var(--ease); }
+.testata.piena::before { opacity: 1; }
+.testata::after { content: ""; position: absolute; inset: 0 0 -3rem; z-index: -1; background: linear-gradient(oklch(from var(--notte) l c h / 0.6) 40%, transparent); pointer-events: none; }
+.testata.piena::after { opacity: 0; }
+.testata .dentro { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 4.5rem; }
+.testata .logo img { width: 8.75rem; }
+.testata .logo { display: flex; align-items: center; min-height: 2.75rem; }
+.testata nav { display: flex; align-items: center; gap: 2rem; }
+.testata nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.testata nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 0.35em; }
+.testata .btn { min-height: 2.75rem; padding-inline: 1.25rem; font-size: 1rem; }
+.testata:not(.piena) nav .btn { background: transparent; color: var(--calce); box-shadow: inset 0 0 0 2px var(--calce); }
+.menu { display: none; }
+
+/* Apertura: il titolo sta tra il cielo e il tetto della masseria */
+.apertura {
+  --roof: 37svh;
+  --iw: max(100vw, 138svh);
+  --ih: calc(var(--iw) / 1.5);
+  --fs: min(15.5vw, 36svh);
+  position: relative; height: 100svh; min-height: 34rem; overflow: clip; background: var(--cielo); color: var(--calce);
+}
+.scena { position: absolute; width: var(--iw); height: var(--ih); top: calc(var(--roof) - 0.301 * var(--ih)); left: min(0px, max(100vw - var(--iw), 50vw - 0.542 * var(--iw))); }
+.scena .cielo { position: absolute; left: 0; bottom: 50%; width: 100%; height: 89.9%; max-width: none; }
+.scena .corte, .scena .corte img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.titolo { position: absolute; left: 0; right: 0; top: calc(var(--roof) + 0.13 * var(--fs)); height: 0; display: flex; align-items: flex-end; justify-content: center; }
+.apertura h1 { font-size: var(--fs); line-height: 0.78; letter-spacing: -0.015em; white-space: nowrap; text-align: center; margin-bottom: -0.05em; animation: sorge 1100ms var(--ease) both; }
+.apertura h1 span { display: inline-block; }
+@keyframes sorge { from { transform: translateY(75%); } }
+.invito { position: absolute; inset: auto 0 0; padding-block: 9rem 2.5rem; background: linear-gradient(transparent, oklch(from var(--velo) l c h / 0.82) 62%); }
+.invito .dentro { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.invito p { font-size: var(--s2); line-height: 1.4; max-width: 34ch; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .titolo { animation: tramonta linear both; animation-timeline: scroll(); animation-range: 0 70svh; }
+    @keyframes tramonta { to { transform: translateY(calc(var(--fs) * 0.75)); } }
+  }
+}
+
+/* Famiglia */
+.famiglia { padding-block: var(--aria); }
+.famiglia .dentro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.famiglia .testo > * + * { margin-top: 1.5rem; }
+.famiglia p { max-width: 58ch; }
+.famiglia figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 48% 50%; border-radius: 4px; }
+figcaption { margin-top: 0.75rem; color: var(--notte-2); font-size: 1rem; }
+
+/* Camere per colore */
+.camere { --tinta: var(--terra); background: var(--tinta); color: var(--calce); padding-block: var(--aria); transition: background-color 400ms var(--ease); }
+.camere:has(#c-macchia:checked) { --tinta: var(--macchia); }
+.camere:has(#c-mare:checked) { --tinta: var(--mare); }
+.camere:has(#c-vino:checked) { --tinta: var(--vino); }
+.camere .capo p { margin-top: 1.25rem; max-width: 65ch; }
+.colori { border: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-block: 3rem 2rem; min-width: 0; }
+.colori label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 3.75rem; padding: 0.5rem; border: 2px solid oklch(from var(--calce) l c h / 0.55); border-radius: 4px; background: var(--c); font-weight: 700; cursor: pointer; }
+.colori label:has(:checked) { background: var(--calce); color: var(--c); border-color: var(--calce); }
+.colori label:has(:focus-visible) { outline: 3px solid var(--arco); outline-offset: 3px; }
+.colori input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.stanze { display: grid; }
+.stanza { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 400ms; }
+.camere:has(#c-terra:checked) .s-terra, .camere:has(#c-macchia:checked) .s-macchia, .camere:has(#c-mare:checked) .s-mare, .camere:has(#c-vino:checked) .s-vino { opacity: 1; visibility: visible; }
+.stanza img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+.stanza p { margin-block: 1rem 1.5rem; }
+.dati { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-bottom: 2rem; }
+.dati dt { font-size: 1rem; }
+.dati dd { font-weight: 700; font-size: var(--s2); line-height: 1.3; }
+
+/* Altre camere */
+.altre { padding-block: var(--aria); }
+.altre .capo p { margin-top: 1.25rem; max-width: 65ch; }
+.binario { display: grid; grid-auto-flow: column; grid-auto-columns: min(24rem, 78vw); gap: 1.5rem; margin-top: 3rem; padding-bottom: 1.5rem; padding-inline: max(var(--bordo), calc((100% - var(--largo)) / 2)); scroll-padding-inline: max(var(--bordo), calc((100% - var(--largo)) / 2)); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--cielo) var(--ombra); }
+.binario li { scroll-snap-align: start; }
+.binario img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+.binario h3 { font-size: 1.5rem; margin-block: 1.25rem 0.35rem; }
+.binario p { color: var(--notte-2); }
+
+/* Giornata: quattro momenti che si coprono scorrendo */
+.giornata .capo { padding-bottom: 4rem; }
+.momento { position: sticky; top: 0; height: 100svh; min-height: 30rem; overflow: clip; display: flex; align-items: flex-end; background: var(--notte); color: var(--calce); }
+.momento img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.momento::after { content: ""; position: absolute; inset: 25% 0 0; background: linear-gradient(transparent, oklch(from var(--velo) l c h / 0.86) 75%); }
+.momento .dentro { position: relative; z-index: 1; width: 100%; padding-bottom: clamp(2.5rem, 7vh, 5rem); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 4rem; align-items: end; }
+.momento h3 { font-size: var(--s5); line-height: 1; }
+.momento strong { display: block; font-size: var(--s2); line-height: 1.3; margin-bottom: 0.5rem; }
+.momento p { max-width: 46ch; }
+
+/* Esperienze */
+.esperienze { padding-block: var(--aria); }
+.elenco { position: relative; margin-top: 3rem; padding-right: 50%; min-height: 40rem; }
+.elenco details { border-top: 1px solid var(--linea); }
+.elenco details:last-child { border-bottom: 1px solid var(--linea); }
+.elenco summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 0.85rem; min-height: 2.75rem; cursor: pointer; font: 400 var(--s3)/1.15 var(--display); }
+.elenco summary::-webkit-details-marker { display: none; }
+.elenco summary::after { content: ""; flex: none; width: 1rem; height: 1rem; background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat; transition: transform 250ms var(--ease); }
+.elenco details[open] summary::after { transform: rotate(45deg); }
+.elenco summary:hover { color: oklch(from var(--cielo) 0.48 c h); }
+.elenco p { padding-bottom: 1.5rem; max-width: 52ch; }
+.elenco img { position: absolute; top: 0; right: 0; width: calc(50% - clamp(2rem, 5vw, 5rem)); height: 100%; max-height: 40rem; object-fit: cover; border-radius: 4px; animation: appare 400ms var(--ease); }
+@keyframes appare { from { opacity: 0; } }
+
+/* Dove siamo */
+.dove { background: var(--ombra); padding-bottom: var(--aria); }
+.volo { position: relative; }
+.volo video { width: 100%; height: min(78svh, 46rem); object-fit: cover; background: var(--notte); }
+.volo button { position: absolute; right: var(--bordo); bottom: 1.5rem; min-height: 2.75rem; padding-inline: 1.25rem; border: 0; border-radius: 4px; background: var(--notte); color: var(--calce); font: 700 1rem var(--testo); cursor: pointer; }
+.dove .griglia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); padding-top: clamp(3rem, 7vw, 6rem); }
+.dove .testo > * + * { margin-top: 1.5rem; }
+.dove .testo a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-underline-offset: 0.3em; }
+.strade li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr) 4rem; align-items: center; gap: 1rem; padding-block: 0.6rem; }
+.strade span { height: 0.5rem; border-radius: 4px; background: var(--cielo); width: calc(var(--km) / 55 * 100%); }
+.strade b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Ospiti */
+.ospiti { padding-block: var(--aria); }
+.ospiti .griglia { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem clamp(2rem, 7vw, 7rem); align-items: end; }
+.ospiti blockquote p { text-wrap: pretty; }
+.ospiti .prima p { font: 400 clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem)/1.18 var(--display); }
+.ospiti .altri { display: grid; gap: 2.5rem; }
+.ospiti footer { margin-top: 1rem; color: var(--notte-2); }
+
+/* Prenota */
+.prenota { background: var(--arco); padding-block: var(--aria); }
+.prenota .griglia { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.prenota .vantaggi { margin-top: 2rem; display: grid; gap: 0.85rem; max-width: 46ch; }
+.prenota .vantaggi li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.75rem; }
+.prenota svg { width: 1.5rem; height: 1.5rem; }
+.modulo { background: var(--calce); border-radius: 4px; padding: clamp(1.5rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.modulo .intero { grid-column: 1 / -1; }
+.modulo label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+.modulo :is(input, select, textarea) { width: 100%; min-height: 3.25rem; padding: 0.65rem 0.85rem; border: 1px solid var(--notte-2); border-radius: 4px; background: var(--calce); color: var(--notte); font: 400 1.0625rem/1.4 var(--testo); }
+.modulo textarea { min-height: 6rem; resize: vertical; }
+.modulo .btn { width: 100%; }
+.tel { white-space: nowrap; }
+.modulo small { font-size: 1rem; color: var(--notte-2); }
+
+/* Piede */
+.piede { background: var(--notte); color: var(--calce); padding-block: 4rem 2rem; }
+.piede .griglia { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2.5rem; }
+.piede .logo img { width: 13rem; }
+.piede address { font-style: normal; }
+.piede li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.piede .nota { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--notte-2); font-size: 0.9375rem; max-width: none; }
+.barra { display: none; }
+
+@media (max-width: 62rem) {
+  .testata nav { display: none; }
+  .menu { display: block; position: relative; }
+  .menu summary { list-style: none; display: flex; align-items: center; min-height: 2.75rem; padding-inline: 0.5rem; font-weight: 700; cursor: pointer; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu ul { position: absolute; right: 0; top: 100%; min-width: 15rem; padding: 0.75rem 1.25rem; background: var(--notte); border-radius: 4px; }
+  .menu li a { display: flex; align-items: center; min-height: 3rem; text-decoration: none; }
+  .stanza, .momento .dentro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+
+@media (max-width: 48rem) {
+  .apertura { --roof: 43svh; --fs: min(35vw, 21svh); }
+  .apertura h1 { white-space: normal; line-height: 0.86; margin-bottom: -0.01em; }
+  .apertura h1 span { display: block; }
+  .invito { padding-block: 7rem 6.5rem; }
+  .invito .btn { display: none; }
+  .invito p { font-size: 1.25rem; }
+  .famiglia .dentro, .dove .griglia, .ospiti .griglia, .prenota .griglia { grid-template-columns: minmax(0, 1fr); }
+  .colori { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 2rem 1.5rem; }
+  .elenco { padding-right: 0; min-height: 0; }
+  .elenco img { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 1.5rem; }
+  .momento .dentro { padding-bottom: 7rem; }
+  .volo video { height: 60svh; }
+  .strade li { grid-template-columns: 8.5rem minmax(0, 1fr) 3.5rem; gap: 0.75rem; }
+  .modulo { grid-template-columns: minmax(0, 1fr); }
+  .piede { padding-bottom: 7rem; }
+  .barra { position: fixed; inset: auto 0 0; z-index: 9; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 0.5rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--notte); }
+  .barra .btn { min-height: 3rem; padding-inline: min(1.25rem, 4vw); white-space: normal; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+  .barra .btn:first-child { background: transparent; color: var(--calce); box-shadow: inset 0 0 0 2px var(--calce); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+<noscript><style>.testata::before { opacity: 1; }</style></noscript>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata">
+  <div class="dentro">
+    <a class="logo" href="#inizio"><img src="img/logo.webp" width="350" height="140" alt="Tenuta Flora Maria, torna all'inizio"></a>
+    <nav aria-label="Principale">
+      <a href="#camere">Camere</a>
+      <a href="#giornata">La giornata</a>
+      <a href="#esperienze">Esperienze</a>
+      <a href="#dove">Dove siamo</a>
+      <a class="btn" href="#prenota">Richiedi disponibilità</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="#camere">Camere</a></li>
+        <li><a href="#giornata">La giornata</a></li>
+        <li><a href="#esperienze">Esperienze</a></li>
+        <li><a href="#dove">Dove siamo</a></li>
+        <li><a href="#prenota">Richiedi disponibilità</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main id="contenuto">
+  <section class="apertura" id="inizio">
+    <div class="scena"><img class="cielo" src="img/cielo.webp" width="440" height="263" alt=""></div>
+    <div class="titolo"><h1><span>Flora</span> <span>Maria</span></h1></div>
+    <div class="scena">
+      <picture class="corte">
+        <source media="(max-width: 48rem)" srcset="img/corte-m.webp">
+        <img src="img/corte.webp" width="2200" height="1467" fetchpriority="high" alt="La corte della masseria al crepuscolo, con l'arco giallo d'ingresso illuminato">
+      </picture>
+    </div>
+    <div class="invito">
+      <div class="dentro">
+        <p>Una masseria con piscina tra i vigneti, a 5&nbsp;minuti d'auto dal mare di Porto Cesareo.</p>
+        <a class="btn" href="#prenota">Richiedi disponibilità</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="famiglia">
+    <div class="dentro">
+      <div class="testo">
+        <h2>Prima il vigneto, poi gli ospiti</h2>
+        <p>La famiglia di Angelo è fatta di viticoltori da tre generazioni: i primi vigneti li piantò il nonno paterno, alla fine dell'Ottocento.</p>
+        <p>Nel 2013 la masseria è stata restaurata: la corte, la torre colombaia all'ingresso, il porticato delle mangiatoie dove oggi si fa colazione. Angelo e Chiara la gestiscono di persona, con energia pulita e senza plastica.</p>
+      </div>
+      <figure>
+        <img src="img/proprietari.webp" width="1024" height="576" loading="lazy" alt="Angelo e Chiara nel vigneto con due cesti di uva nera appena raccolta">
+        <figcaption>Angelo e Chiara, nel vigneto accanto alla masseria.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="camere" id="camere">
+    <div class="dentro">
+      <div class="capo">
+        <h2>Scegli il colore della tua camera</h2>
+        <p>I colori vengono da qui: la terra, la macchia mediterranea, il mare, il vino del Salento.</p>
+      </div>
+      <fieldset class="colori">
+        <legend class="sr">Colore della camera</legend>
+        <label style="--c: var(--terra)"><input type="radio" name="colore" id="c-terra" checked>Terra</label>
+        <label style="--c: var(--macchia)"><input type="radio" name="colore" id="c-macchia">Macchia</label>
+        <label style="--c: var(--mare)"><input type="radio" name="colore" id="c-mare">Mare</label>
+        <label style="--c: var(--vino)"><input type="radio" name="colore" id="c-vino">Vino</label>
+      </fieldset>
+      <div class="stanze">
+        <article class="stanza s-terra">
+          <img src="img/terra.webp" width="1200" height="800" loading="lazy" alt="Camera Superior con parete color terra, letto bianco e coperta marrone">
+          <div>
+            <h3>Matrimoniale Superior</h3>
+            <p>Letto king size, spazio esterno sotto il porticato con tavolo, sedie e vista sul giardino.</p>
+            <dl class="dati"><div><dt>Spazio</dt><dd>24 mq</dd></div><div><dt>Persone</dt><dd>2</dd></div></dl>
+            <a class="btn" href="#prenota" data-camera="Matrimoniale Superior">Richiedi disponibilità</a>
+          </div>
+        </article>
+        <article class="stanza s-macchia">
+          <img src="img/macchia.webp" width="1200" height="800" loading="lazy" alt="Junior Suite con letto bianco, cuscini e coperta verde oliva">
+          <div>
+            <h3>Junior Suite</h3>
+            <p>Letto king size e altri due letti: adatta a una famiglia. Affaccio doppio, sul giardino e sulla corte.</p>
+            <dl class="dati"><div><dt>Spazio</dt><dd>26 mq</dd></div><div><dt>Persone</dt><dd>Da 2 a 4</dd></div></dl>
+            <a class="btn" href="#prenota" data-camera="Junior Suite">Richiedi disponibilità</a>
+          </div>
+        </article>
+        <article class="stanza s-mare">
+          <img src="img/mare.webp" width="1024" height="682" loading="lazy" alt="Camera Economy con coperta e cuscini blu mare">
+          <div>
+            <h3>Doppia Economy</h3>
+            <p>La più raccolta, matrimoniale o a due letti, con vista sul giardino. Si può unire alla Superior accanto.</p>
+            <dl class="dati"><div><dt>Spazio</dt><dd>16 mq</dd></div><div><dt>Persone</dt><dd>2</dd></div></dl>
+            <a class="btn" href="#prenota" data-camera="Doppia Economy">Richiedi disponibilità</a>
+          </div>
+        </article>
+        <article class="stanza s-vino">
+          <img src="img/vino.webp" width="1024" height="682" loading="lazy" alt="Camera dell'appartamento Negroamaro con coperta e cuscini rossi">
+          <div>
+            <h3>Appartamento Negroamaro</h3>
+            <p>Camera, cucina attrezzata sulla corte e veranda con vista sul vigneto. Si può aggiungere un letto per un bambino.</p>
+            <dl class="dati"><div><dt>Spazio</dt><dd>30 mq</dd></div><div><dt>Persone</dt><dd>2 e un bambino</dd></div></dl>
+            <a class="btn" href="#prenota" data-camera="Appartamento Negroamaro">Richiedi disponibilità</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="altre chiaro">
+    <div class="dentro">
+      <div class="capo">
+        <h2>Oppure sul prato, a due passi dalla piscina</h2>
+        <p>Dalle due Deluxe si esce direttamente sul prato e in piscina. Colazione, Wi-Fi e parcheggio sono compresi in tutte le camere e gli appartamenti.</p>
+      </div>
+    </div>
+    <ul class="binario" tabindex="0" aria-label="Altre camere e appartamenti">
+      <li><img src="img/deluxe.webp" width="900" height="600" loading="lazy" alt="Camera Deluxe con letto a baldacchino e soffitto in legno"><h3>Matrimoniale Deluxe</h3><p>Vista piscina, 30 mq, 2 persone</p></li>
+      <li><img src="img/deluxe-tripla.webp" width="900" height="600" loading="lazy" alt="Camera Tripla Deluxe con letto a baldacchino e travi a vista"><h3>Tripla Deluxe</h3><p>Vista piscina, 30 mq, 2 o 3 persone</p></li>
+      <li><img src="img/primitivo.webp" width="900" height="599" loading="lazy" alt="Camera dell'appartamento Primitivo con letto bianco e coperta scura"><h3>Appartamento Primitivo</h3><p>Soggiorno con vista vigneto, 50 mq, da 2 a 5 persone</p></li>
+      <li><img src="img/malvasia.webp" width="900" height="600" loading="lazy" alt="Camera dell'appartamento Malvasia con parete ocra"><h3>Appartamento Malvasia</h3><p>Veranda e cucina sulla corte, 26 mq, 2 persone e un bambino piccolo</p></li>
+      <li><img src="img/tortora.webp" width="900" height="599" loading="lazy" alt="Camera Tripla Superior nei toni del tortora"><h3>Tripla Superior</h3><p>Vista vigneto, 26 mq, da 2 a 4 persone</p></li>
+      <li><img src="img/classic.webp" width="900" height="600" loading="lazy" alt="Camera Classic con letto bianco e luce del mattino"><h3>Matrimoniale Classic</h3><p>Affaccio sul porticato, 20 mq, 2 persone</p></li>
+    </ul>
+  </section>
+
+  <section class="giornata" id="giornata">
+    <div class="dentro capo"><h2>Una giornata in masseria</h2></div>
+    <ol>
+      <li class="momento">
+        <img src="img/mattina.webp" width="1600" height="900" loading="lazy" alt="Il porticato della colazione aperto sulla corte bianca">
+        <div class="dentro"><h3>Mattina</h3><p><strong>Colazione sotto il porticato</strong>Torte fatte in casa, pasticciotto leccese, formaggi freschi e frutta del giardino. Su richiesta, alimenti per celiaci e intolleranti al latte.</p></div>
+      </li>
+      <li class="momento">
+        <img src="img/pomeriggio.webp" width="1280" height="854" loading="lazy" alt="La piscina con gli ombrelloni e i fichi d'India in primo piano">
+        <div class="dentro"><h3>Pomeriggio</h3><p><strong>In piscina, davanti al vigneto</strong>Lettini, teli e angolo idromassaggio. Quando il sole è alto ci si sposta sui divani del porticato, vicino al bar.</p></div>
+      </li>
+      <li class="momento">
+        <img src="img/tramonto.webp" width="1600" height="897" loading="lazy" alt="La piscina illuminata sotto un cielo viola al tramonto">
+        <div class="dentro"><h3>Tramonto</h3><p><strong>Aperitivo a bordo piscina</strong>Un calice di rosato Negroamaro e i sapori del Salento. Poi la cena, ai tavoli del porticato.</p></div>
+      </li>
+      <li class="momento">
+        <img src="img/notte.webp" width="1284" height="856" loading="lazy" alt="Ospiti che ballano la pizzica nella corte, visti dall'alto">
+        <div class="dentro"><h3>Notte</h3><p><strong>Pizzica nella corte</strong>Da aprile a ottobre un gruppo suona dal vivo, e un insegnante spiega i passi agli ospiti.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="esperienze chiaro" id="esperienze">
+    <div class="dentro">
+      <h2>Esperienze da prenotare</h2>
+      <div class="elenco">
+        <details name="esperienza" open><summary>Degustazione nel vigneto</summary><img src="img/x-vino.webp" width="1000" height="750" loading="lazy" alt="Tagliere di prodotti salentini e calici di vino rosso nella corte"><p>Visita guidata tra i filari e quattro vini della Cantina Vecchia Torre di Leverano, con formaggi, salumi e focacce. 25 euro a persona.</p></details>
+        <details name="esperienza"><summary>Lezioni di cucina salentina</summary><img src="img/x-cucina.webp" width="1000" height="454" loading="lazy" alt="Orecchiette fatte a mano sul tavolo di legno"><p>Si impastano orecchiette o si prepara il pasticciotto. Poi si mangia tutti insieme, con un calice di vino.</p></details>
+        <details name="esperienza"><summary>In catamarano al tramonto</summary><img src="img/x-barca.webp" width="1000" height="750" loading="lazy" alt="Il sole tramonta dietro una torre costiera vista dal mare"><p>Un'uscita settimanale riservata agli ospiti: snorkeling sopra le colonne romane, torri saracene e aperitivo in mare.</p></details>
+        <details name="esperienza"><summary>Vendemmia di settembre</summary><img src="img/x-vendemmia.webp" width="800" height="600" loading="lazy" alt="Secchio pieno di uva nera tra i filari"><p>Dalla raccolta alla pigiatura, tra il vigneto di casa e le cantine della zona, con piatti tipici e musica.</p></details>
+        <details name="esperienza"><summary>Lezioni di pizzica</summary><img src="img/x-pizzica.webp" width="1000" height="667" loading="lazy" alt="Danzatrice di pizzica con tamburello e gruppo dal vivo nella corte"><p>Il ballo più antico del Salento, imparato nella corte con musicisti dal vivo.</p></details>
+        <details name="esperienza"><summary>Massaggi nel gazebo</summary><img src="img/x-massaggi.webp" width="900" height="997" loading="lazy" alt="Un'operatrice durante un massaggio nel gazebo"><p>Rilassante, decontratturante, linfodrenante o thailandese. Anche in coppia.</p></details>
+        <details name="esperienza"><summary>Yoga e biciclette</summary><img src="img/x-yoga.webp" width="1000" height="750" loading="lazy" alt="Lezione di yoga all'aperto accanto alla masseria"><p>Yoga al mattino in giardino, d'estate. Le bici per girare tra uliveti e vigneti sono gratuite.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="dove chiaro" id="dove">
+    <div class="volo">
+      <video muted loop playsinline preload="none" poster="img/dallalto.webp" width="1120" height="496" aria-label="La masseria vista dall'alto: piscina, corte e vigneto"><source src="img/dallalto.mp4" type="video/mp4"></video>
+      <button type="button" hidden>Avvia video</button>
+    </div>
+    <div class="dentro griglia">
+      <div class="testo">
+        <h2>Tra il mare e l'entroterra</h2>
+        <p>Le spiagge di Porto Cesareo sono a 5 minuti d'auto, con ombrelloni nei lidi convenzionati. Da qui si raggiunge tutto il Salento.</p>
+        <p>L'aeroporto di Brindisi è a 40 km. Il transfer si prenota con noi.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Tenuta+Flora+Maria+Leverano" target="_blank" rel="noopener">Apri la mappa</a>
+      </div>
+      <ul class="strade" aria-label="Distanze dalla masseria">
+        <li style="--km: 2">Leverano<span></span><b>2 km</b></li>
+        <li style="--km: 15">Nardò<span></span><b>15 km</b></li>
+        <li style="--km: 18">Lecce<span></span><b>18 km</b></li>
+        <li style="--km: 20">Galatina<span></span><b>20 km</b></li>
+        <li style="--km: 30">Gallipoli<span></span><b>30 km</b></li>
+        <li style="--km: 45">Otranto<span></span><b>45 km</b></li>
+        <li style="--km: 55">Santa Maria di Leuca<span></span><b>55 km</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ospiti chiaro">
+    <div class="dentro">
+      <h2 class="sr">Cosa dicono gli ospiti</h2>
+      <div class="griglia">
+        <blockquote class="prima"><p>"Ciò che rende magico questo posto è l'accoglienza, tutti molto gentili e disponibili, ti fanno sentire a casa."</p><footer>Loredana B., Tripadvisor</footer></blockquote>
+        <div class="altri">
+          <blockquote><p>"Posto splendido con meravigliosa piscina in mezzo alla natura. Colazione eccezionale, con torte fatte in casa, prodotti tipici e frutta fresca."</p><footer>Melissa P., Tripadvisor</footer></blockquote>
+          <blockquote><p>"Credo la vacanza più bella che abbiamo mai fatto."</p><footer>Sissi, Tripadvisor</footer></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prenota chiaro" id="prenota">
+    <div class="dentro griglia">
+      <div>
+        <h2>Prenotare con noi conviene</h2>
+        <ul class="vantaggi">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Migliore tariffa garantita</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Drink di benvenuto</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Aperitivo con degustazione gratuito, da 7 notti in su</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Camera superiore gratis in bassa stagione, se disponibile</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Cancellazione più flessibile rispetto ad altri siti</li>
+        </ul>
+      </div>
+      <form class="modulo" action="https://wa.me/393425288340" method="get" target="_blank">
+        <div><label for="arrivo">Arrivo</label><input type="date" id="arrivo" required></div>
+        <div><label for="partenza">Partenza</label><input type="date" id="partenza" required></div>
+        <div><label for="persone">Persone</label><input type="number" id="persone" min="1" max="20" value="2" required></div>
+        <div><label for="camera">Sistemazione</label>
+          <select id="camera">
+            <option>Consigliatemi voi</option>
+            <option>Matrimoniale Superior</option><option>Junior Suite</option><option>Doppia Economy</option><option>Matrimoniale Deluxe</option><option>Tripla Deluxe</option><option>Tripla Superior</option><option>Matrimoniale Classic</option>
+            <option>Appartamento Negroamaro</option><option>Appartamento Primitivo</option><option>Appartamento Malvasia</option>
+          </select></div>
+        <div class="intero"><label for="note">Richieste (facoltativo)</label><textarea id="note" name="text" maxlength="600"></textarea></div>
+        <button class="btn scuro intero" type="submit">Scrivi su WhatsApp</button>
+        <small class="intero">Si apre WhatsApp con il messaggio già pronto. Preferisci parlare? <a class="tel" href="tel:+393351341363">+39 335 1341363</a></small>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="dentro">
+    <div class="griglia">
+      <a class="logo" href="#inizio"><img src="img/logo.webp" width="350" height="140" loading="lazy" alt="Tenuta Flora Maria"></a>
+      <address>Tenuta Flora Maria<br>S.P. Leverano - Porto Cesareo, km 3<br>73045 Leverano (Lecce)</address>
+      <ul>
+        <li><a href="tel:+393351341363">+39 335 1341363</a></li>
+        <li><a href="tel:+393425288340">+39 342 5288340</a></li>
+        <li><a href="mailto:info@tenutafloramaria.it">info@tenutafloramaria.it</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://www.instagram.com/masseria_flora_maria/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/tenutafloramaria.it" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.tenutafloramaria.it/it/privacy-policy" target="_blank" rel="noopener">Privacy</a></li>
+      </ul>
+    </div>
+    <p class="nota">Proposta di restyling realizzata da MadHat Works, non è il sito ufficiale. Testi, foto e video provengono da tenutafloramaria.it e appartengono ai rispettivi proprietari.</p>
+  </div>
+</footer>
+
+<div class="barra">
+  <a class="btn" href="tel:+393351341363">Chiama</a>
+  <a class="btn" href="#prenota">Richiedi disponibilità</a>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+new IntersectionObserver(([e]) => $('.testata').classList.toggle('piena', e.intersectionRatio < 0.93), { threshold: 0.93 }).observe($('.apertura'));
+
+const menu = $('.menu');
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
+
+const video = $('.volo video'), tasto = $('.volo button');
+let fermato = matchMedia('(prefers-reduced-motion: reduce)').matches;
+tasto.hidden = false;
+video.addEventListener('play', () => { tasto.textContent = 'Ferma video'; });
+video.addEventListener('pause', () => { tasto.textContent = 'Avvia video'; });
+tasto.addEventListener('click', () => { fermato = !video.paused; fermato ? video.pause() : video.play(); });
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) video.pause(); else if (!fermato) video.play().catch(() => {}); }, { threshold: 0.25 }).observe(video);
+
+document.querySelectorAll('[data-camera]').forEach((a) => a.addEventListener('click', () => { $('#camera').value = a.dataset.camera; }));
+
+const arrivo = $('#arrivo'), partenza = $('#partenza');
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dopo = (v) => { const [a, m, g] = v.split('-').map(Number); return iso(new Date(a, m - 1, g + 1)); };
+arrivo.min = iso(new Date());
+partenza.min = dopo(arrivo.min);
+arrivo.addEventListener('change', () => {
+  if (!arrivo.value) return;
+  partenza.min = dopo(arrivo.value);
+  if (partenza.value && partenza.value < partenza.min) partenza.value = '';
+});
+const data = (v) => v.split('-').reverse().join('/');
+$('.modulo').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const note = $('#note').value.trim();
+  const testo = `Buongiorno, vorrei un preventivo.\nArrivo: ${data(arrivo.value)}\nPartenza: ${data(partenza.value)}\nPersone: ${$('#persone').value}\nSistemazione: ${$('#camera').value}${note ? `\nRichieste: ${note}` : ''}`;
+  window.open(`${e.target.action}?text=${encodeURIComponent(testo)}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
