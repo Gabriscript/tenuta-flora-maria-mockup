@@ -31,10 +31,6 @@
   --linea: oklch(0.8 0.025 235);
   --arco: oklch(0.85 0.155 90);
 
-  --terra: oklch(0.38 0.045 45);
-  --macchia: oklch(0.38 0.06 118);
-  --mare: oklch(0.37 0.065 240);
-  --vino: oklch(0.4 0.135 30);
   --velo: oklch(0.18 0.04 245);
 
   --display: "Vidaloka", Georgia, serif;
@@ -115,35 +111,7 @@ h3 { font-size: var(--s3); line-height: 1.12; }
   }
 }
 
-/* Famiglia */
-.famiglia { padding-block: var(--aria); }
-.famiglia .dentro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.famiglia .testo > * + * { margin-top: 1.5rem; }
-.famiglia p { max-width: 58ch; }
-.famiglia figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 48% 50%; border-radius: 4px; }
-figcaption { margin-top: 0.75rem; color: var(--notte-2); font-size: 1rem; }
-
-/* Camere per colore */
-.camere { --tinta: var(--terra); background: var(--tinta); color: var(--calce); padding-block: var(--aria); transition: background-color 400ms var(--ease); }
-.camere:has(#c-macchia:checked) { --tinta: var(--macchia); }
-.camere:has(#c-mare:checked) { --tinta: var(--mare); }
-.camere:has(#c-vino:checked) { --tinta: var(--vino); }
-.camere .capo p { margin-top: 1.25rem; max-width: 65ch; }
-.colori { border: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-block: 3rem 2rem; min-width: 0; }
-.colori label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 3.75rem; padding: 0.5rem; border: 2px solid oklch(from var(--calce) l c h / 0.55); border-radius: 4px; background: var(--c); font-weight: 700; cursor: pointer; }
-.colori label:has(:checked) { background: var(--calce); color: var(--c); border-color: var(--calce); }
-.colori label:has(:focus-visible) { outline: 3px solid var(--arco); outline-offset: 3px; }
-.colori input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.stanze { display: grid; }
-.stanza { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; opacity: 0; visibility: hidden; transition: opacity 400ms var(--ease), visibility 400ms; }
-.camere:has(#c-terra:checked) .s-terra, .camere:has(#c-macchia:checked) .s-macchia, .camere:has(#c-mare:checked) .s-mare, .camere:has(#c-vino:checked) .s-vino { opacity: 1; visibility: visible; }
-.stanza img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
-.stanza p { margin-block: 1rem 1.5rem; }
-.dati { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-bottom: 2rem; }
-.dati dt { font-size: 1rem; }
-.dati dd { font-weight: 700; font-size: var(--s2); line-height: 1.3; }
-
-/* Altre camere */
+/* Camere */
 .altre { padding-block: var(--aria); }
 .altre .capo p { margin-top: 1.25rem; max-width: 65ch; }
 .binario { display: grid; grid-auto-flow: column; grid-auto-columns: min(24rem, 78vw); gap: 1.5rem; margin-top: 3rem; padding-bottom: 1.5rem; padding-inline: max(var(--bordo), calc((100% - var(--largo)) / 2)); scroll-padding-inline: max(var(--bordo), calc((100% - var(--largo)) / 2)); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--cielo) var(--ombra); }
@@ -227,7 +195,7 @@ figcaption { margin-top: 0.75rem; color: var(--notte-2); font-size: 1rem; }
   .menu summary::-webkit-details-marker { display: none; }
   .menu ul { position: absolute; right: 0; top: 100%; min-width: 15rem; padding: 0.75rem 1.25rem; background: var(--notte); border-radius: 4px; }
   .menu li a { display: flex; align-items: center; min-height: 3rem; text-decoration: none; }
-  .stanza, .momento .dentro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .momento .dentro { grid-template-columns: minmax(0, 1fr); align-items: start; }
 }
 
 @media (max-width: 48rem) {
@@ -237,8 +205,7 @@ figcaption { margin-top: 0.75rem; color: var(--notte-2); font-size: 1rem; }
   .invito { padding-block: 7rem 6.5rem; }
   .invito .btn { display: none; }
   .invito p { font-size: 1.25rem; }
-  .famiglia .dentro, .dove .griglia, .ospiti .griglia, .prenota .griglia { grid-template-columns: minmax(0, 1fr); }
-  .colori { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 2rem 1.5rem; }
+  .dove .griglia, .ospiti .griglia, .prenota .griglia { grid-template-columns: minmax(0, 1fr); }
   .elenco { padding-right: 0; min-height: 0; }
   .elenco img { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 1.5rem; }
   .momento .dentro { padding-bottom: 7rem; }
@@ -302,88 +269,24 @@ figcaption { margin-top: 0.75rem; color: var(--notte-2); font-size: 1rem; }
     </div>
   </section>
 
-  <section class="famiglia">
-    <div class="dentro">
-      <div class="testo">
-        <h2>Prima il vigneto, poi gli ospiti</h2>
-        <p>La famiglia di Angelo è fatta di viticoltori da tre generazioni: i primi vigneti li piantò il nonno paterno, alla fine dell'Ottocento.</p>
-        <p>Nel 2013 la masseria è stata restaurata: la corte, la torre colombaia all'ingresso, il porticato delle mangiatoie dove oggi si fa colazione. Angelo e Chiara la gestiscono di persona, con energia pulita e senza plastica.</p>
-      </div>
-      <figure>
-        <img src="img/proprietari.webp" width="1024" height="576" loading="lazy" alt="Angelo e Chiara nel vigneto con due cesti di uva nera appena raccolta">
-        <figcaption>Angelo e Chiara, nel vigneto accanto alla masseria.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="camere" id="camere">
+  <section class="altre chiaro" id="camere">
     <div class="dentro">
       <div class="capo">
-        <h2>Scegli il colore della tua camera</h2>
-        <p>I colori vengono da qui: la terra, la macchia mediterranea, il mare, il vino del Salento.</p>
-      </div>
-      <fieldset class="colori">
-        <legend class="sr">Colore della camera</legend>
-        <label style="--c: var(--terra)"><input type="radio" name="colore" id="c-terra" checked>Terra</label>
-        <label style="--c: var(--macchia)"><input type="radio" name="colore" id="c-macchia">Macchia</label>
-        <label style="--c: var(--mare)"><input type="radio" name="colore" id="c-mare">Mare</label>
-        <label style="--c: var(--vino)"><input type="radio" name="colore" id="c-vino">Vino</label>
-      </fieldset>
-      <div class="stanze">
-        <article class="stanza s-terra">
-          <img src="img/terra.webp" width="1200" height="800" loading="lazy" alt="Camera Superior con parete color terra, letto bianco e coperta marrone">
-          <div>
-            <h3>Matrimoniale Superior</h3>
-            <p>Letto king size, spazio esterno sotto il porticato con tavolo, sedie e vista sul giardino.</p>
-            <dl class="dati"><div><dt>Spazio</dt><dd>24 mq</dd></div><div><dt>Persone</dt><dd>2</dd></div></dl>
-            <a class="btn" href="#prenota" data-camera="Matrimoniale Superior">Richiedi disponibilità</a>
-          </div>
-        </article>
-        <article class="stanza s-macchia">
-          <img src="img/macchia.webp" width="1200" height="800" loading="lazy" alt="Junior Suite con letto bianco, cuscini e coperta verde oliva">
-          <div>
-            <h3>Junior Suite</h3>
-            <p>Letto king size e altri due letti: adatta a una famiglia. Affaccio doppio, sul giardino e sulla corte.</p>
-            <dl class="dati"><div><dt>Spazio</dt><dd>26 mq</dd></div><div><dt>Persone</dt><dd>Da 2 a 4</dd></div></dl>
-            <a class="btn" href="#prenota" data-camera="Junior Suite">Richiedi disponibilità</a>
-          </div>
-        </article>
-        <article class="stanza s-mare">
-          <img src="img/mare.webp" width="1024" height="682" loading="lazy" alt="Camera Economy con coperta e cuscini blu mare">
-          <div>
-            <h3>Doppia Economy</h3>
-            <p>La più raccolta, matrimoniale o a due letti, con vista sul giardino. Si può unire alla Superior accanto.</p>
-            <dl class="dati"><div><dt>Spazio</dt><dd>16 mq</dd></div><div><dt>Persone</dt><dd>2</dd></div></dl>
-            <a class="btn" href="#prenota" data-camera="Doppia Economy">Richiedi disponibilità</a>
-          </div>
-        </article>
-        <article class="stanza s-vino">
-          <img src="img/vino.webp" width="1024" height="682" loading="lazy" alt="Camera dell'appartamento Negroamaro con coperta e cuscini rossi">
-          <div>
-            <h3>Appartamento Negroamaro</h3>
-            <p>Camera, cucina attrezzata sulla corte e veranda con vista sul vigneto. Si può aggiungere un letto per un bambino.</p>
-            <dl class="dati"><div><dt>Spazio</dt><dd>30 mq</dd></div><div><dt>Persone</dt><dd>2 e un bambino</dd></div></dl>
-            <a class="btn" href="#prenota" data-camera="Appartamento Negroamaro">Richiedi disponibilità</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="altre chiaro">
-    <div class="dentro">
-      <div class="capo">
-        <h2>Oppure sul prato, a due passi dalla piscina</h2>
+        <h2>Camere e appartamenti</h2>
         <p>Dalle due Deluxe si esce direttamente sul prato e in piscina. Colazione, Wi-Fi e parcheggio sono compresi in tutte le camere e gli appartamenti.</p>
       </div>
     </div>
-    <ul class="binario" tabindex="0" aria-label="Altre camere e appartamenti">
+    <ul class="binario" tabindex="0" aria-label="Camere e appartamenti">
       <li><img src="img/deluxe.webp" width="900" height="600" loading="lazy" alt="Camera Deluxe con letto a baldacchino e soffitto in legno"><h3>Matrimoniale Deluxe</h3><p>Vista piscina, 30 mq, 2 persone</p></li>
       <li><img src="img/deluxe-tripla.webp" width="900" height="600" loading="lazy" alt="Camera Tripla Deluxe con letto a baldacchino e travi a vista"><h3>Tripla Deluxe</h3><p>Vista piscina, 30 mq, 2 o 3 persone</p></li>
+      <li><img src="img/macchia.webp" width="1200" height="800" loading="lazy" alt="Junior Suite con letto bianco, cuscini e coperta verde oliva"><h3>Junior Suite</h3><p>Vista giardino, 26 mq, da 2 a 4 persone</p></li>
+      <li><img src="img/terra.webp" width="1200" height="800" loading="lazy" alt="Camera Superior con parete color terra e coperta marrone"><h3>Matrimoniale Superior</h3><p>Vista giardino, 24 mq, 2 persone</p></li>
+      <li><img src="img/vino.webp" width="1024" height="682" loading="lazy" alt="Camera dell'appartamento Negroamaro con coperta e cuscini rossi"><h3>Appartamento Negroamaro</h3><p>Veranda con vista vigneto, 30 mq, 2 persone e un bambino</p></li>
       <li><img src="img/primitivo.webp" width="900" height="599" loading="lazy" alt="Camera dell'appartamento Primitivo con letto bianco e coperta scura"><h3>Appartamento Primitivo</h3><p>Soggiorno con vista vigneto, 50 mq, da 2 a 5 persone</p></li>
       <li><img src="img/malvasia.webp" width="900" height="600" loading="lazy" alt="Camera dell'appartamento Malvasia con parete ocra"><h3>Appartamento Malvasia</h3><p>Veranda e cucina sulla corte, 26 mq, 2 persone e un bambino piccolo</p></li>
       <li><img src="img/tortora.webp" width="900" height="599" loading="lazy" alt="Camera Tripla Superior nei toni del tortora"><h3>Tripla Superior</h3><p>Vista vigneto, 26 mq, da 2 a 4 persone</p></li>
       <li><img src="img/classic.webp" width="900" height="600" loading="lazy" alt="Camera Classic con letto bianco e luce del mattino"><h3>Matrimoniale Classic</h3><p>Affaccio sul porticato, 20 mq, 2 persone</p></li>
+      <li><img src="img/mare.webp" width="1024" height="682" loading="lazy" alt="Camera Economy con coperta e cuscini blu"><h3>Doppia Economy</h3><p>Vista giardino, 16 mq, 2 persone</p></li>
     </ul>
   </section>
 
@@ -532,8 +435,6 @@ video.addEventListener('play', () => { tasto.textContent = 'Ferma video'; });
 video.addEventListener('pause', () => { tasto.textContent = 'Avvia video'; });
 tasto.addEventListener('click', () => { fermato = !video.paused; fermato ? video.pause() : video.play(); });
 new IntersectionObserver(([e]) => { if (!e.isIntersecting) video.pause(); else if (!fermato) video.play().catch(() => {}); }, { threshold: 0.25 }).observe(video);
-
-document.querySelectorAll('[data-camera]').forEach((a) => a.addEventListener('click', () => { $('#camera').value = a.dataset.camera; }));
 
 const arrivo = $('#arrivo'), partenza = $('#partenza');
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
